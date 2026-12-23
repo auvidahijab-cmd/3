@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding Of Sang Zhi &amp; Duan Jiaxu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f3f1ea;
+      --paper: #fbfaf6;
+      --espresso: #485444;
+      --espresso-dark: #313a2f;
+      --gold: #b89b6a;
+      --gold-soft: rgba(72, 84, 68, 0.24);
+      --muted: #5d665a;
+      --ink: #272e25;
+      --ok: #5e735c;
+      --no: #8b4c4c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    body {
+      background: #e6e2d6;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 70px;
+    }
+
+    .serif { font-family: "Cormorant Garamond", serif; }
+    .script { font-family: "Alex Brush", cursive; font-weight: 400; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+
+    .inner-card, .rsvp-panel, section, header, footer {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    input, select, textarea, .pill-btn {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* Bingkai utama ala video */
+        .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--cream);
+      position: relative;
+      overflow-x: hidden;
+      border-left: 1px solid var(--gold-soft);
+      border-right: 1px solid var(--gold-soft);
+      box-shadow: 0 18px 50px rgba(49, 58, 47, 0.16);
+    }
+
+
+    /* Corak batik kawung & sulur halus di latar bingkai */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.14;
+      background-image:
+        radial-gradient(circle at 12px 12px, var(--espresso) 1.3px, transparent 1.6px),
+        radial-gradient(circle at 36px 36px, var(--gold) 1.2px, transparent 1.5px),
+        repeating-linear-gradient(45deg, transparent 0 22px, rgba(72, 84, 68, 0.08) 22px 23px),
+        repeating-linear-gradient(-45deg, transparent 0 22px, rgba(184, 155, 106, 0.09) 22px 23px);
+      background-size: 48px 48px, 48px 48px, 64px 64px, 64px 64px;
+    }
+
+    /* Corak wayang & batik di bagian bawah tiap kartu */
+
+    /* Animasi scroll ala video */
+    .anim {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cover pembuka ala video */
+        .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 12px;
+      background: rgba(239, 232, 220, 0.96);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .cover-card {
+      width: 100%;
+      max-width: 416px;
+      height: 100%;
+      max-height: 820px;
+      background: var(--paper);
+      border: 2px solid var(--espresso);
+      border-radius: 26px;
+      padding: 36px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(63, 45, 40, 0.2);
+    }
+    .cover-photo {
+      width: 190px;
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(63, 45, 40, 0.2);
+    }
+    .cover-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .pill-btn:hover { background: var(--espresso-dark); transform: translateY(-1px); }
+    .pill-outline {
+      background: var(--paper);
+      color: var(--espresso);
+    }
+
+    /* Banner pill coklat tua (Bride & Groom / Love Story / Our Gallery) */
+        .ribbon-banner {
+      background: var(--espresso);
+      color: var(--paper);
+      text-align: center;
+      padding: 12px 16px;
+      margin: 6px 0 22px;
+      width: 100%;
+      border-radius: 999px;
+      font-size: 34px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 16px rgba(63, 45, 40, 0.16);
+    }
+
+    section, header {
+      padding: 34px 22px;
+      position: relative;
+      z-index: 2;
+    }
+    .inner-card {
+      background: var(--paper);
+      border: 1.5px solid var(--espresso);
+      border-radius: 26px 10px 26px 10px;
+      padding: 28px 20px;
+      box-shadow: 0 10px 26px rgba(63, 45, 40, 0.08);
+    }
+
+    /* Hero ala video */
+    .hero-photo {
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .gunungan {
+      width: 44px;
+      height: 32px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    /* Couple frames ala video */
+    .couple-frame {
+      width: 196px;
+      height: 238px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(63, 45, 40, 0.14);
+    }
+    .couple-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .verse-box {
+      margin-top: 22px;
+      background: var(--cream);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    /* Love story timeline ala video */
+    .story-photo {
+      width: 100%;
+      height: 225px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+    .story-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .timeline {
+      border-left: 2px solid var(--espresso);
+      padding-left: 16px;
+      margin-left: 6px;
+      display: grid;
+      gap: 16px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--cream);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--espresso);
+      border: 2px solid var(--paper);
+    }
+
+    /* Countdown ala video */
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+    .cd-box {
+      background: var(--espresso);
+      color: var(--paper);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .cd-box b { display: block; font-size: 20px; }
+    .cd-box span { font-size: 11px; opacity: 0.88; }
+
+    /* Event blocks coklat tua ala video */
+    .event-brown {
+      background: var(--espresso);
+      color: var(--paper);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .event-brown h3 { font-size: 36px; margin-bottom: 6px; }
+
+    /* Maps card ala video */
+    .map-card {
+      background: var(--cream);
+      border: 1.5px solid var(--espresso);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .map-card iframe {
+      width: 100%;
+      height: 225px;
+      border: 0;
+      display: block;
+    }
+
+    /* Gallery grid ala video */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .gal-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      display: block;
+    }
+
+    /* Amplop Digital ATM cards ala video */
+    .atm-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f1e8dc 100%);
+      border: 1px solid var(--espresso);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+      text-align: left;
+      box-shadow: 0 8px 18px rgba(63, 45, 40, 0.08);
+    }
+    .atm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 10px;
+    }
+    .gift-address {
+      background: var(--cream);
+      border: 1px dashed var(--espresso);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* RSVP & Ucapan ala video */
+    .rsvp-panel {
+      background: var(--espresso);
+      color: var(--paper);
+      border-radius: 22px;
+      padding: 26px 18px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .stat-box {
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .stat-ok { background: var(--ok); color: #fff; }
+    .stat-no { background: var(--no); color: #fff; }
+
+    form { display: grid; gap: 10px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(91, 67, 60, 0.25);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .wish-list { display: grid; gap: 10px; margin-top: 16px; }
+    .wish-item {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13px;
+    }
+
+    /* Closing ala video */
+    .closing-photo {
+      width: 196px;
+      height: 235px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+    }
+    .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .brand-logo {
+      width: 104px;
+      height: auto;
+      display: block;
+      margin: 26px auto 6px;
+      border-radius: 8px;
+    }
+
+    /* Floating music & bottom nav ala video */
+    .music-fab {
+      position: fixed;
+      right: max(16px, calc(50% - 204px));
+      bottom: 74px;
+      z-index: 65;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--paper);
+      background: var(--espresso);
+      color: var(--paper);
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(63, 45, 40, 0.28);
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: 58px;
+      background: var(--espresso);
+      color: var(--paper);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 60;
+      box-shadow: 0 -6px 20px rgba(63, 45, 40, 0.18);
+    }
+    .bottom-nav a {
+      color: var(--paper);
+      text-decoration: none;
+      text-align: center;
+      font-size: 11px;
+      padding: 8px 2px;
+      opacity: 0.9;
+    }
+    .bottom-nav a:hover { opacity: 1; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="lp.mp3" preload="metadata" loop></audio>
+
+  <!-- Sudut bunga & batik lembut ala video -->
+
+  <!-- COVER -->
+  <div class="cover" id="cover">
+    <div class="cover-card">
+      <div>
+        <div class="muted" style="letter-spacing:2.4px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
+        <h1 class="script" style="font-size:48px; color:var(--espresso); line-height:1.05; margin-top:4px;">Sang Zhi &amp; Duan Jiaxu</h1>
+        <div class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027 · Save The Date</div>
+      </div>
+
+      <div class="cover-photo">
+        <img src="foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" />
+      </div>
+
+      <div style="width:100%;">
+        <div class="muted" style="font-size:12px;">Kepada Yth.</div>
+        <div style="font-size:18px; font-weight:700; color:var(--espresso); margin:4px 0 14px;" id="guestName">Tamu Undangan</div>
+        <button class="pill-btn" id="openBtn" type="button">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <!-- HERO -->
+    <header id="sec-hero">
+      <div class="inner-card anim" style="text-align:center;">
+        <div class="hero-photo"><img src="foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" /></div>
+        <svg class="gunungan" viewBox="0 0 64 48" aria-hidden="true">
+          <path d="M32 3 C43 17 55 31 61 45 L3 45 C9 31 21 17 32 3 Z" fill="#5b433c" opacity="0.85"/>
+          <path d="M32 12 L41 39 L23 39 Z" fill="#f7f2ea" opacity="0.75"/>
+        </svg>
+        <div class="muted" style="letter-spacing:2px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
+        <h1 class="script" style="font-size:50px; color:var(--espresso); line-height:1.06;">Sang Zhi &amp; Duan Jiaxu</h1>
+        <p class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027</p>
+        <a class="pill-btn" href="#sec-event" style="margin-top:14px;">Save The Date</a>
+      </div>
+    </header>
+
+    <!-- MEMPELAI & AYAT -->
+    <section id="sec-couple">
+      <div class="inner-card anim">
+        <div class="ribbon-banner script">Mempelai</div>
+
+        <div style="text-align:center; margin-bottom:26px;">
+          <div class="couple-frame"><img src="sang-zhi.jpg" alt="Sang Zhi" /></div>
+          <h3 class="script" style="font-size:38px; color:var(--espresso);">Sang Zhi</h3>
+          <p class="muted">Putri dari Bapak Kevin &amp; Ibu Citra</p>
+        </div>
+
+        <div class="script" style="text-align:center; font-size:38px; color:var(--gold); margin:4px 0 18px;">&amp;</div>
+
+        <div style="text-align:center;">
+          <div class="couple-frame"><img src="duan-jiaxu.jpg" alt="Duan Jiaxu" /></div>
+          <h3 class="script" style="font-size:38px; color:var(--espresso);">Duan Jiaxu</h3>
+          <p class="muted">Putra dari Bapak Zikri &amp; Ibu Fatimah</p>
+        </div>
+
+        <div class="verse-box">
+          “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan yang tentram bersamanya, dan dijadikan-Nya di antara kamu rasa kasih dan sayang.”
+          <div style="margin-top:8px; font-weight:600; color:var(--espresso);">— QS. An-Nur: 32</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE STORY -->
+    <section id="sec-story">
+      <div class="inner-card anim">
+        <div class="ribbon-banner script">Love Story</div>
+        <div class="story-photo"><img src="foto-2.jpg" alt="Love Story" /></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong style="color:var(--espresso);">Awal Cerita</strong>
+            <p class="muted" style="margin-top:4px;">Pertemuan pertama yang membawa banyak cerita hangat.</p>
+          </div>
+          <div class="timeline-item">
+            <strong style="color:var(--espresso);">Lamaran</strong>
+            <p class="muted" style="margin-top:4px;">Langkah pasti menyatukan restu kedua keluarga.</p>
+          </div>
+          <div class="timeline-item">
+            <strong style="color:var(--espresso);">Resepsi</strong>
+            <p class="muted" style="margin-top:4px;">Merayakan hari bahagia pada 01 Januari 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN & ACARA -->
+    <section id="sec-event">
+      <div class="inner-card anim">
+        <div class="ribbon-banner script">Countdown &amp; Acara</div>
+        <div style="text-align:center;">
+          <div class="muted" style="font-weight:600; color:var(--espresso);">Hitung Mundur · 01 Januari 2027</div>
+          <div class="cd-row">
+            <div class="cd-box"><b id="dDays">00</b><span>Hari</span></div>
+            <div class="cd-box"><b id="dHours">00</b><span>Jam</span></div>
+            <div class="cd-box"><b id="dMins">00</b><span>Menit</span></div>
+            <div class="cd-box"><b id="dSecs">00</b><span>Detik</span></div>
+          </div>
+        </div>
+
+        <div class="event-brown">
+          <h3 class="script">Akad Nikah</h3>
+          <p style="font-size:15px; font-weight:600;">Jumat, 01 Januari 2027</p>
+          <p style="font-size:13px; opacity:0.9; margin-top:4px;">13.00 WIB – selesai</p>
+        </div>
+
+        <div class="event-brown">
+          <h3 class="script">Resepsi</h3>
+          <p style="font-size:15px; font-weight:600;">Jumat, 01 Januari 2027</p>
+          <p style="font-size:13px; opacity:0.9; margin-top:4px;">14.00 WIB – selesai</p>
+        </div>
+
+        <div class="map-card">
+          <div style="padding:14px 16px; text-align:center;">
+            <strong style="color:var(--espresso);">Lokasi / Peta &amp; Live Streaming</strong>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+              <a class="pill-btn" href="https://maps.google.com/?q=01+Januari+2027+Wedding+Sang+Zhi+Duan+Jiaxu" target="_blank" rel="noopener" style="padding:8px 16px; font-size:12px;">Buka Peta</a>
+              <a class="pill-btn pill-outline" href="#sec-gallery" style="padding:8px 16px; font-size:12px;">Live Streaming</a>
+            </div>
+          </div>
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=106.75%2C-6.28%2C106.90%2C-6.15&layer=mapnik" loading="lazy" title="Peta Lokasi"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="sec-gallery">
+      <div class="inner-card anim">
+        <div class="ribbon-banner script">Galeri</div>
+        <p class="muted" style="text-align:center; margin-bottom:14px;">Momen Prewedding Sang Zhi &amp; Duan Jiaxu</p>
+        <div class="gal-grid">
+          <img src="foto-1.jpg" alt="Prewedding 1" />
+          <img src="foto-2.jpg" alt="Prewedding 2" />
+          <img src="foto-3.jpg" alt="Prewedding 3" />
+          <img src="foto-4.jpg" alt="Prewedding 4" />
+        </div>
+      </div>
+    </section>
+
+    <!-- AMPLOP DIGITAL -->
+    <section id="sec-gift">
+      <div class="inner-card anim" style="text-align:center;">
+        <div class="ribbon-banner script">Amplop Digital</div>
+        <p class="muted">Doa restu dan kehadiran Anda merupakan karunia yang sangat berarti bagi kami.</p>
+
+        <div class="atm-card">
+          <div class="atm-top"><span>BCA</span><span>No. Rekening</span></div>
+          <div style="font-size:17px; font-weight:700; letter-spacing:1px;">1234567890</div>
+          <div class="muted" style="margin-bottom:10px;">a.n. Sang Zhi &amp; Duan Jiaxu</div>
+          <button class="pill-btn copyBtn" data-copy="1234567890" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
+        </div>
+
+        <div class="atm-card">
+          <div class="atm-top"><span>DANA</span><span>E-Wallet</span></div>
+          <div style="font-size:17px; font-weight:700; letter-spacing:1px;">081234567890</div>
+          <div class="muted" style="margin-bottom:10px;">a.n. Sang Zhi &amp; Duan Jiaxu</div>
+          <button class="pill-btn copyBtn" data-copy="081234567890" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
+        </div>
+
+        <div class="gift-address">
+          <strong style="color:var(--espresso);">Kado Fisik (Alamat Penerima)</strong>
+          <p class="muted" style="margin-top:4px;">Jl. Melati No. 01, Jakarta</p>
+        </div>
+        <div id="giftMsg" class="muted" style="color:var(--espresso); font-weight:600; margin-top:10px; min-height:18px;"></div>
+      </div>
+    </section>
+
+    <!-- RSVP & UCAPAN -->
+    <section id="sec-rsvp">
+      <div class="rsvp-panel anim">
+        <h2 class="script" style="font-size:40px; text-align:center;">RSVP &amp; Ucapan</h2>
+        <div class="stats-row">
+          <div class="stat-box stat-ok"><span id="countHadir">1</span> Hadir</div>
+          <div class="stat-box stat-no"><span id="countAbsen">0</span> Tidak Hadir</div>
+        </div>
+        <form id="wishForm">
+          <input id="wName" type="text" placeholder="Nama Tamu" required />
+          <select id="wStatus" required>
+            <option value="">Konfirmasi Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <textarea id="wText" rows="3" placeholder="Doa &amp; Ucapan" required></textarea>
+          <button class="pill-btn pill-outline" type="submit">Kirim</button>
+        </form>
+        <div class="wish-list" id="wishList">
+          <div class="wish-item">
+            <strong>Keluarga Besar</strong> <span class="muted">· Hadir</span>
+            <p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sang Zhi &amp; Duan Jiaxu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <footer id="sec-closing" style="text-align:center;">
+      <div class="inner-card anim">
+        <div class="closing-photo"><img src="foto-3.jpg" alt="Sang Zhi & Duan Jiaxu" /></div>
+        <p class="muted">Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan Sang Zhi &amp; Duan Jiaxu.</p>
+        <h3 class="script" style="font-size:44px; color:var(--espresso); margin-top:10px;">Sang Zhi &amp; Duan Jiaxu</h3>
+        <img class="brand-logo" src="auvida-memory.jpg" alt="auvida memory" />
+      </div>
+    </footer>
+  </div>
+
+  <button class="music-fab" id="musicBtn" type="button" aria-label="Musik">♪</button>
+  <nav class="bottom-nav">
+    <a href="#sec-hero">Home</a>
+    <a href="#sec-couple">Mempelai</a>
+    <a href="#sec-event">Acara</a>
+    <a href="#sec-gallery">Galeri</a>
+    <a href="#sec-rsvp">RSVP</a>
+  </nav>
+
+  <script>
+    const to = (new URLSearchParams(location.search).get("to") || "").trim();
+    if (to) {
+      document.getElementById("guestName").textContent = to;
+      document.getElementById("wName").value = to;
+    }
+
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+    const setMusic = async (play) => {
+      if (play) {
+        try { await audio.play(); } catch (_) {}
+        playing = true;
+        musicBtn.textContent = "❚❚";
+      } else {
+        audio.pause();
+        playing = false;
+        musicBtn.textContent = "♪";
+      }
+    };
+    musicBtn.addEventListener("click", () => setMusic(!playing));
+
+    const cover = document.getElementById("cover");
+    document.getElementById("openBtn").addEventListener("click", () => {
+      cover.classList.add("hide");
+      setMusic(true);
+    });
+
+    const target = new Date("2027-01-01T13:00:00+07:00").getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+    const tick = () => {
+      const diff = target - Date.now();
+      dDays.textContent = pad(Math.floor(diff / 86400000));
+      dHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      dMins.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      dSecs.textContent = pad(Math.floor((diff % 60000) / 1000));
+    };
+    tick();
+    setInterval(tick, 1000);
+
+    const animEls = document.querySelectorAll(".anim");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      animEls.forEach((el) => obs.observe(el));
+    } else {
+      animEls.forEach((el) => el.classList.add("in"));
+    }
+
+    document.querySelectorAll(".copyBtn").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) {}
+        giftMsg.textContent = "Tersalin: " + b.dataset.copy;
+      });
+    });
+
+    let hadir = 1, absen = 0;
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = wStatus.value;
+      if (status === "Hadir") hadir++;
+      if (status === "Tidak Hadir") absen++;
+      countHadir.textContent = hadir;
+      countAbsen.textContent = absen;
+      const div = document.createElement("div");
+      div.className = "wish-item";
+      div.innerHTML = `<strong>${wName.value.trim()}</strong> <span class="muted">· ${status}</span><p style="margin-top:4px;">${wText.value.trim()}</p>`;
+      wishList.prepend(div);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
